@@ -10,6 +10,9 @@ const BASE_URL = 'https://graph.facebook.com/v21.0';
 function getAccessToken(): string {
     const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
     if (!token) throw new Error('INSTAGRAM_ACCESS_TOKEN is not configured');
+    if (/^IG/i.test(token)) {
+        throw new Error('INSTAGRAM_LOGIN_TOKEN_NOT_SUPPORTED: Token starts with IG (Instagram Login API), but Business Discovery requires a Facebook Graph API token (starting with EAA) with instagram_basic and pages_show_list.');
+    }
     return token;
 }
 
@@ -145,27 +148,35 @@ async function fetchDiscovery(myIgId: string, targetUsername: string, includeSto
  */
 export async function discoverProfile(myIgId: string, targetUsername: string): Promise<IGProfile | null> {
     let activeIgId = myIgId;
-    let data = await fetchDiscovery(activeIgId, targetUsername, true);
+    let data = await fetchDiscovery(activeIgId, targetUsername, false);
 
     // If the configured IG Business Account ID does not match the current token,
     // auto-discover the linked IG Business Account ID from /me/accounts and retry.
     if (data.error && /unsupported get request|does not exist|missing permissions/i.test(data.error.message || '')) {
         const discoveredIgId = await getMyIGBusinessId();
-        if (discoveredIgId && discoveredIgId !== activeIgId) {
-            activeIgId = discoveredIgId;
-            data = await fetchDiscovery(activeIgId, targetUsername, true);
+        if (!discoveredIgId) {
+            throw new Error(`NO_LINKED_IG_ACCOUNT: ${data.error.message}`);
         }
-    }
-
-    // If Meta rejects the `stories` field on business_discovery, retry without `stories`
-    // so profile bio, counts, posts, and reels still load cleanly.
-    if (data.error && /nonexisting field \(stories\)|stories/i.test(data.error.message || '')) {
-        data = await fetchDiscovery(activeIgId, targetUsername, false);
+        if (discoveredIgId !== activeIgId) {
+            activeIgId = discoveredIgId;
+            data = await fetchDiscovery(activeIgId, targetUsername, false);
+        }
     }
 
     if (data.error) {
         console.error("Business Discovery Error:", data.error.message);
         throw new Error(data.error.message);
+    }
+
+    // Best-effort check for stories separately so it never breaks the main profile lookup
+    let storiesData = undefined;
+    try {
+        const withStories = await fetchDiscovery(activeIgId, targetUsername, true);
+        if (!withStories.error && withStories.business_discovery?.stories) {
+            storiesData = withStories.business_discovery.stories;
+        }
+    } catch {
+        // Stories on business_discovery are typically unsupported by Meta Graph API; ignore safely.
     }
 
     const rawProfile = data.business_discovery;
@@ -180,7 +191,7 @@ export async function discoverProfile(myIgId: string, targetUsername: string): P
         follows_count: rawProfile.follows_count,
         media_count: rawProfile.media_count,
         media: rawProfile.media,
-        stories: rawProfile.stories,
+        stories: storiesData ?? rawProfile.stories,
         highlights: rawProfile.highlights,
     };
 }

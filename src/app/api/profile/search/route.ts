@@ -108,10 +108,27 @@ export async function GET(request: Request) {
         const errorMessage = error.message || '';
 
         // A provider credential or object permission failure is an availability issue, not a bad username.
+        if (/INSTAGRAM_LOGIN_TOKEN_NOT_SUPPORTED/i.test(errorMessage)) {
+            return NextResponse.json({
+                error: 'Profile lookup is temporarily unavailable while provider access is refreshed. Please try again later. No search credits were used.',
+                code: 'PROFILE_PROVIDER_UNAVAILABLE',
+                cause: 'instagram_login_token_used_need_facebook_eaa_token',
+            }, { status: 503 });
+        }
+
+        if (/NO_LINKED_IG_ACCOUNT/i.test(errorMessage)) {
+            return NextResponse.json({
+                error: 'Profile lookup is temporarily unavailable while provider access is refreshed. Please try again later. No search credits were used.',
+                code: 'PROFILE_PROVIDER_UNAVAILABLE',
+                cause: 'no_linked_facebook_page_or_ig_business_account',
+            }, { status: 503 });
+        }
+
         if (/error validating access token|session has expired|invalid oauth access token|unsupported get request|missing permissions|does not exist/i.test(errorMessage)) {
             return NextResponse.json({
                 error: 'Profile lookup is temporarily unavailable while provider access is refreshed. Please try again later. No search credits were used.',
                 code: 'PROFILE_PROVIDER_UNAVAILABLE',
+                cause: 'invalid_or_expired_token_or_permissions',
             }, { status: 503 });
         }
 
