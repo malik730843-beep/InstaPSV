@@ -44,6 +44,10 @@ export async function generateMetadata() {
         alternates: {
             canonical: '/pages',
         },
+        robots: {
+            index: false,
+            follow: true,
+        },
     };
 }
 

@@ -22,66 +22,66 @@
         "searchButton": "Profil ansehen",
         "searchHint": "Versuchen Sie: @instagram, @cristiano, @therock",
         "stats": {
-            "profiles": "Profile angesehen",
-            "stories": "Stories angesehen",
-            "anonymous": "Anonym"
+            "profiles": "Business & Creator accounts",
+            "stories": "No Instagram login needed",
+            "anonymous": "9 languages supported"
         },
         "anonymityCheck": {
-            "title": "Anonymitätsprüfung",
+            "title": "How InstaPSV Differs From Logging In Directly",
             "standardLogin": {
-                "title": "Standard-Login",
-                "percentage": "0% ANONYM",
-                "description": "Sichtbar in \"Gesehen von\"-Listen. Aktivität verfolgt."
+                "title": "Logging Into Instagram",
+                "percentage": "Your account used",
+                "description": "Your account identity is used for the request. Views may appear in story viewer lists."
             },
             "safeMode": {
-                "title": "InstaPSV Sicherheitsmodus",
-                "percentage": "100% ANONYM",
-                "point1": "In Listen verborgen.",
-                "point2": "Keine Tracking-Pixel.",
-                "point3": "IP maskiert."
+                "title": "Using InstaPSV (No Login)",
+                "percentage": "No Instagram account",
+                "point1": "No Instagram credentials submitted.",
+                "point2": "No Instagram account connected.",
+                "point3": "Requests processed server-side."
             }
         },
         "getStarted": "Loslegen"
     },
     "security": {
-        "badge": "Datenschutz und Transparenz",
-        "title": "So verarbeitet InstaPSV deine Anfrage",
-        "subtitle": "Datenschutz und Transparenz. So verarbeitet InstaPSV deine Anfrage.",
+        "badge": "Privacy & transparency",
+        "title": "How InstaPSV handles your request",
+        "subtitle": "Understand what the service processes and what using it without Instagram login means.",
         "tracks": {
-            "title": "Informationen für die Anfrage",
+            "title": "Information used by the service",
             "items": [
                 {
-                    "title": "Öffentlicher Benutzername",
-                    "text": "Die Suche sendet den eingegebenen Benutzernamen an unseren Server."
+                    "title": "The public handle you enter",
+                    "text": "Your search sends the account handle to our server to look up supported public profile data."
                 },
                 {
-                    "title": "Anfragedaten",
-                    "text": "IP-Adressen dienen der Ratenbegrenzung. Infrastruktur kann Anfragen und Fehler protokollieren."
+                    "title": "Request information",
+                    "text": "Infrastructure processes connection information. IP addresses are used for rate limiting; requests and errors may be logged."
                 },
                 {
-                    "title": "Kontofunktionen",
-                    "text": "Anmeldung, Guthaben und Zahlungen verarbeiten Informationen zum Website-Konto."
+                    "title": "Site account features",
+                    "text": "Signing in, using credits or submitting a payment involves site account and transaction information."
                 }
             ]
         },
         "protects": {
-            "title": "Klare Zugriffsgrenzen",
+            "title": "Clear access boundaries",
             "items": [
                 {
-                    "title": "Keine Instagram-Zugangsdaten",
-                    "text": "Das Suchformular verlangt weder dein Instagram-Passwort noch eine Verbindung mit deinem persönlichen Konto."
+                    "title": "No Instagram credentials",
+                    "text": "The search form does not ask for your Instagram password or connect your personal Instagram account."
                 },
                 {
-                    "title": "Unterstützte öffentliche Konten",
-                    "text": "Die Integration unterstützt bestimmte öffentliche Business- und Creator-Konten, keine privaten Konten."
+                    "title": "Public supported accounts",
+                    "text": "The integration is designed for supported public Business and Creator accounts. It cannot open private accounts."
                 },
                 {
-                    "title": "Daten und Cache",
-                    "text": "Ergebnisse können bis zu 24 Stunden zwischengespeichert sein. Externe Medienanbieter erhalten möglicherweise Anfragen."
+                    "title": "Source and cache limits",
+                    "text": "Results can be cached for up to 24 hours. External media hosts may process requests; no-login access is not a zero-log guarantee."
                 }
             ]
         },
-        "cta": "Profilsuche starten"
+        "cta": "Look up a supported profile"
     },
     "features": {
         "badge": "Funktionen",
@@ -137,19 +137,19 @@
         }
     },
     "comparison": {
-        "title": "Funktionen und Zugriffsgrenzen vergleichen",
+        "title": "Compare features and access limits",
         "headers": {
-            "feature": "Funktionen",
-            "app": "Kontobereich",
-            "others": "Zugang",
-            "instapsv": "Verfügbarkeit"
+            "feature": "Feature",
+            "app": "Account scope",
+            "others": "Access",
+            "instapsv": "Availability"
         },
         "rows": [
             {
-                "feature": "Profile und zurückgegebene Beiträge",
-                "app": "Unterstützte öffentliche Konten",
-                "others": "Suchguthaben",
-                "instapsv": "Ergebnisse können bis zu 24 Stunden zwischengespeichert sein. Externe Medienanbieter erhalten möglicherweise Anfragen.",
+                "feature": "Profile and posts",
+                "app": "Supported public Business / Creator",
+                "others": "Search credits",
+                "instapsv": "Returned selection; up to 24-hour cache",
                 "status": [
                     "neutral",
                     "neutral",
@@ -157,10 +157,10 @@
                 ]
             },
             {
-                "feature": "Videos und Downloads",
-                "app": "Unterstützte öffentliche Konten",
-                "others": "Suchguthaben / Pro",
-                "instapsv": "Quelle und Qualität variieren",
+                "feature": "Video items",
+                "app": "Supported public Business / Creator",
+                "others": "Credits to view; Pro to download",
+                "instapsv": "Source quality and coverage vary",
                 "status": [
                     "neutral",
                     "neutral",
@@ -168,10 +168,10 @@
                 ]
             },
             {
-                "feature": "Story-Verfügbarkeit",
-                "app": "Unterstützte öffentliche Konten",
-                "others": "Pro-Anzeige",
-                "instapsv": "Nur bei vom Anbieter gelieferten Daten",
+                "feature": "Stories",
+                "app": "Supported public accounts",
+                "others": "Pro viewing",
+                "instapsv": "Only when returned by the provider",
                 "status": [
                     "neutral",
                     "neutral",
@@ -179,10 +179,10 @@
                 ]
             },
             {
-                "feature": "Highlights: aktuelle Grenzen",
-                "app": "Nicht verfügbar",
-                "others": "Nicht verfügbar",
-                "instapsv": "Sammlungsabruf nicht implementiert",
+                "feature": "Full highlight collections",
+                "app": "Not supported",
+                "others": "Not available",
+                "instapsv": "Collection retrieval not implemented",
                 "status": [
                     "neutral",
                     "neutral",
@@ -216,37 +216,61 @@
     },
     "faq": {
         "badge": "Support",
-        "titleStart": "Häufig gestellte",
-        "titleHighlight": "Fragen",
+        "titleStart": "Frequently Asked",
+        "titleHighlight": "Questions",
         "titleEnd": "",
-        "subtitle": "Finden Sie Antworten auf häufige Fragen zu InstaPSV.",
-        "contactCta": "Noch Fragen?",
-        "contactLink": "Support kontaktieren",
+        "subtitle": "Honest answers about what InstaPSV can do, what it cannot do, and how it works.",
+        "contactCta": "Still have questions?",
+        "contactLink": "Contact Support",
         "items": [
             {
-                "question": "Sind alle Funktionen kostenlos?",
-                "answer": "Nein. Profilsuchen verbrauchen Guthaben. Stories und Downloads sind in der aktuellen Oberfläche Pro-Funktionen. Die Datenabdeckung hängt vom Anbieter ab."
+                "question": "Which Instagram accounts can I look up?",
+                "answer": "InstaPSV is designed for supported public Business and Creator accounts. Public personal accounts may not resolve through this integration. Private accounts are not supported — the tool cannot bypass Instagram privacy settings."
             },
             {
-                "question": "Sind Ergebnisse aktuell und vollständig?",
-                "answer": "Nicht immer. Profilantworten können bis zu 24 Stunden zwischengespeichert sein. Fehlende Medien bedeuten nicht, dass ein Konto keine Inhalte hat."
+                "question": "Is InstaPSV free to use?",
+                "answer": "Free accounts start with 6 search credits, enough for 3 successful profile lookups. A Pro plan ($5/month) removes the credit limit and enables downloads and eligible Story access. Payment is reviewed manually; access is not instant."
             },
             {
-                "question": "Kann ich vollständige Highlight-Sammlungen öffnen?",
-                "answer": "Der vollständige Abruf von Highlight-Sammlungen ist noch nicht implementiert. Verwende dafür das ursprüngliche Instagram-Profil."
+                "question": "Are results always current and complete?",
+                "answer": "No. Profile results can be cached for up to 24 hours, and the provider returns only a selection of media — not necessarily the complete post history. A missing result is not proof that content does not exist."
             },
             {
-                "question": "Bedeutet kein Instagram-Login, dass keine Daten verarbeitet werden?",
-                "answer": "Nein. Die Infrastruktur verarbeitet Anfragen; Konto-, Guthaben- und Zahlungsfunktionen verarbeiten ebenfalls Informationen. Lies die Datenschutzerklärung."
+                "question": "Can I view full Instagram Highlight collections?",
+                "answer": "Full highlight collection retrieval is not currently implemented. The interface may show a cover image but cannot open and play through the complete set of stories inside a highlight. For full access, visit the creator's original Instagram profile."
+            },
+            {
+                "question": "Will I appear in someone's story viewer list?",
+                "answer": "The search form does not connect to your personal Instagram account. This does not guarantee complete anonymity: requests pass through site infrastructure and media may load from external hosts. Read the privacy policy before use."
+            },
+            {
+                "question": "Can I download Instagram Reels or posts?",
+                "answer": "Downloads are available on the Pro plan. The download saves the media file as supplied by the provider — quality depends on the source. InstaPSV does not remove watermarks or guarantee resolution. Obtain permission from the rights holder before republishing downloaded content."
+            },
+            {
+                "question": "Why does a public account return no results?",
+                "answer": "Several factors can cause an empty result: the account may be a personal profile (not a Business or Creator account), the username may have changed, the provider may not cover that account, or a temporary rate limit may be active. A failed lookup does not mean the account blocked you or was deleted."
+            },
+            {
+                "question": "Does InstaPSV work with private Instagram accounts?",
+                "answer": "No. InstaPSV can only display content from accounts that are publicly visible. It does not circumvent or bypass any privacy settings set by the account owner."
+            },
+            {
+                "question": "Is InstaPSV affiliated with Instagram or Meta?",
+                "answer": "No. InstaPSV is an independent, third-party tool and is not affiliated with, sponsored by, or endorsed by Instagram or Meta Platforms, Inc. Instagram is a registered trademark of Meta Platforms, Inc."
+            },
+            {
+                "question": "What should I include when reporting a failed search?",
+                "answer": "Send the public handle, the page URL, the approximate time, your browser, and the visible error message through the Contact page. Never send your Instagram password, access tokens, or private account content."
             }
         ]
     },
     "testimonials": {
-        "badge": "Bewertungen",
-        "titleStart": "Was unsere Benutzer über",
-        "titleHighlight": "Nutzer",
+        "badge": "Use Cases",
+        "titleStart": "Who Uses",
+        "titleHighlight": "InstaPSV",
         "titleEnd": "",
-        "subtitle": "Schließen Sie sich Tausenden von Nutzern an, die InstaPSV für ihre Instagram-Einblicke vertrauen.",
+        "subtitle": "Common tasks researchers, marketers, and creators use InstaPSV for.",
         "items": []
     },
     "cta": {

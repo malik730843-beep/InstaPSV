@@ -2,8 +2,16 @@ import { STATIC_BLOG_POSTS, STATIC_BLOG_CATEGORIES } from '@/lib/staticBlogPosts
 import Link from 'next/link';
 import styles from './BlogPreview.module.css';
 
+const FEATURED_SLUGS = [
+    'instagram-algorithm-explained-2026',
+    'instagram-engagement-rate-guide',
+    'public-instagram-profile-analysis-tutorial',
+];
+
 export default function BlogPreview() {
-    const posts = STATIC_BLOG_POSTS.slice(0, 3);
+    const posts = FEATURED_SLUGS
+        .map(slug => STATIC_BLOG_POSTS.find(p => p.slug === slug))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p));
     const categoryMap = new Map(STATIC_BLOG_CATEGORIES.map(c => [c.id, c.name]));
 
     if (!posts || posts.length === 0) {

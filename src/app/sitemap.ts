@@ -4,10 +4,10 @@ import { STATIC_BLOG_POSTS } from '@/lib/staticBlogPosts';
 import { MetadataRoute } from 'next';
 import { supabaseAdmin as supabase } from '@/lib/supabase';
 
-// Stable last-modified date for static/legal pages (update manually when content changes)
-const STATIC_LAST_MODIFIED = new Date('2026-06-25');
+// Stable last-modified dates for static/legal pages (updated when content changes)
+const SITE_UPDATED_AT = new Date('2026-12-07T02:00:00Z');
 const CONTENT_REVISED = new Date(CONTENT_REVIEWED_AT);
-const revisedRoutes = new Set(['', '/features', '/about', '/contact', '/privacy-policy', '/pricing', '/editorial-policy', '/blog']);
+const revisedTodayRoutes = new Set(['', '/features', '/about', '/contact', '/privacy-policy', '/terms-of-use', '/disclaimer', '/pricing', '/editorial-policy']);
 
 
 
@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: '/pricing', priority: 0.7, freq: 'monthly' as const },
     ].map(({ route, priority, freq }) => ({
         url: `${BASE_URL}${route}`,
-        lastModified: revisedRoutes.has(route) ? CONTENT_REVISED : STATIC_LAST_MODIFIED,
+        lastModified: revisedTodayRoutes.has(route) ? SITE_UPDATED_AT : CONTENT_REVISED,
         changeFrequency: freq,
         priority,
     }));
@@ -34,13 +34,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const toolRoutes = [
         '/anonymous-instagram-viewer',
         '/instagram-story-viewer',
+        '/instagram-highlights-viewer',
         '/instagram-reels-downloader',
         '/instagram-hashtag-generator',
     ].map((route) => ({
         url: `${BASE_URL}${route}`,
-        lastModified: CONTENT_REVISED,
+        lastModified: route === '/instagram-highlights-viewer' ? SITE_UPDATED_AT : CONTENT_REVISED,
         changeFrequency: 'weekly' as const,
-        priority: 1.0,
+        priority: 0.9,
     }));
 
     // 3. Legal / Policy Pages — explicit dedicated routes, required for AdSense
@@ -50,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/disclaimer',
     ].map((route) => ({
         url: `${BASE_URL}${route}`,
-        lastModified: route === '/privacy-policy' ? CONTENT_REVISED : STATIC_LAST_MODIFIED,
+        lastModified: SITE_UPDATED_AT,
         changeFrequency: 'yearly' as const,
         priority: 0.5,
     }));

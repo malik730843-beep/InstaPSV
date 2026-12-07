@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     alternates: {
         canonical: '/pricing',
     },
-    title: 'Pricing — InstaPSV | Anonymous Instagram Viewer Plans',
-    description: 'Compare free search credits and the Pro plan. Check provider coverage, download access and manual payment activation before purchasing.',
-    keywords: 'InstaPSV pricing, anonymous Instagram viewer plans, Instagram story viewer credits',
+    title: 'Pricing — InstaPSV | Public Profile Research & Pro Plans',
+    description: 'Compare Free search credits and the Pro plan for InstaPSV. Review supported public account coverage, download tools, and manual activation details.',
+    keywords: 'InstaPSV pricing, Instagram profile research plans, Instagram analytics credits, Pro plan',
     openGraph: {
         title: 'Pricing — InstaPSV',
-        description: 'Compare search credits, Pro access, coverage limits and manual activation.',
+        description: 'Compare Free search credits and Pro access for researching public Instagram Business and Creator accounts.',
         type: 'website',
     },
 };
@@ -92,11 +92,11 @@ export default async function PricingPage() {
                             </p>
                         </div>
 
-                        {/* Pricing Cards */}
-                        <aside style={{ maxWidth: 820, margin: '0 auto 32px', padding: 24, border: '1px solid #555', borderRadius: 16, lineHeight: 1.7 }}>
-                            <h2>Before buying Pro</h2>
-                            <p>Full highlight collection retrieval is not implemented. Story data is not guaranteed for a particular account. Check a supported profile and <Link href="/contact">ask about the feature you need</Link> before payment. Downloads save the source file; there is no guaranteed resolution.</p>
-                            <p>Payments are reviewed manually. Access begins after approval, rather than immediately after submitting a transaction ID.</p>
+                        {/* Plan Coverage & Activation */}
+                        <aside style={{ maxWidth: 820, margin: '0 auto 32px', padding: 24, border: '1px solid rgba(255,255,255,0.14)', borderRadius: 16, lineHeight: 1.7, background: 'rgba(255,255,255,0.03)' }}>
+                            <h2 style={{ marginBottom: 8 }}>Plan Coverage &amp; Manual Activation</h2>
+                            <p>Every new visitor starts with 6 free search credits (3 profile lookups) for supported public Instagram Business and Creator accounts. Pro removes monthly credit deductions, enables source media downloads, and checks available Story data where provided.</p>
+                            <p style={{ marginBottom: 0 }}>Pro upgrades are activated after manual payment review. Have a question about a specific account or workflow before upgrading? <Link href="/contact" style={{ color: '#ff4da6', textDecoration: 'underline' }}>Contact our team</Link>.</p>
                         </aside>
                         <PricingCards plans={plans} />
 
@@ -122,10 +122,10 @@ export default async function PricingPage() {
                         {/* Bottom CTA */}
                         <div className={styles.bottomCta}>
                             <h2 className={styles.bottomCtaTitle}>
-                                Ready to browse Instagram <span className={styles.gradientText}>privately</span>?
+                                Ready to research public <span className={styles.gradientText}>profiles</span>?
                             </h2>
                             <p className={styles.bottomCtaDesc}>
-                                Try the initial search credits before choosing a paid plan. Check coverage before paying for a particular feature.
+                                Start with free profile search credits or explore our free hashtag generator and creator research guides.
                             </p>
                             <Link 
                                 href="/#search" 

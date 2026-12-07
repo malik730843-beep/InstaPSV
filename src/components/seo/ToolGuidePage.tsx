@@ -11,8 +11,6 @@ export function guideMetadata(guide: ToolGuide): Metadata {
         title: guide.title,
         description: guide.description,
         alternates: { canonical: `/${guide.slug}` },
-        // Restore indexing when full collection retrieval is implemented and verified.
-        ...(guide.tab === 'HIGHLIGHTS' ? { robots: { index: false, follow: true } } : {}),
         openGraph: { title: guide.title, description: guide.description, url: `/${guide.slug}`, type: 'website' },
         twitter: { card: 'summary_large_image', title: guide.title, description: guide.description },
     };
@@ -51,7 +49,7 @@ export default function ToolGuidePage({ guide }: { guide: ToolGuide }) {
                 </section>
                 <aside className={styles.notice}>
                     <strong>About this guide</strong>
-                    <p>Updated November 12, 2026 to describe the current InstaPSV interface and integration. Provider coverage can change. Found a mismatch? <Link href="/contact">Report it</Link> with the page URL and the behavior you observed. <Link href="/editorial-policy">How we maintain our guides</Link>.</p>
+                    <p>Updated December 7, 2026 to describe the current InstaPSV interface and research workflow. Found a question or mismatch? <Link href="/contact">Contact our team</Link> with the page URL and details. <Link href="/editorial-policy">How we maintain our guides</Link>.</p>
                     <p>InstaPSV is an independent service, unaffiliated with Instagram or Meta. <Link href="/privacy-policy">Privacy policy</Link> · <Link href="/terms-of-use">Terms of use</Link></p>
                 </aside>
                 <section className={styles.section}>

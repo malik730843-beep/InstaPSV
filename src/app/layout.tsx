@@ -29,9 +29,9 @@ const supabase = createClient(
 
 export async function generateMetadata(): Promise<Metadata> {
   // Fetch SEO settings
-  let title = "InstaPSV — Anonymous Instagram Viewer | No Login";
-  let description = "Look up supported public Instagram profiles and use practical guides to account coverage, search credits, downloads and data limitations.";
-  let keywords = "anonymous instagram viewer, instagram story viewer, view instagram stories anonymously, ig story viewer no login, instagram profile viewer anonymous, download instagram stories free";
+  let title = "InstaPSV — Instagram Profile Research & Creator Guides";
+  let description = "Research public Instagram Business and Creator profiles, explore hashtag ideas, and read practical guides on engagement, analytics, and content strategy.";
+  let keywords = "instagram profile viewer, instagram profile research, instagram analytics guide, instagram hashtag generator, creator tools";
   let verification: any = {};
   let otherMeta: any = {};
 
@@ -201,6 +201,12 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {/* Google AdSense verification & Auto Ads script */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4159510249644161"
+          crossOrigin="anonymous"
+        />
         {/* Site identity; search controls do not accept a query-string action. */}
         <script
           type="application/ld+json"

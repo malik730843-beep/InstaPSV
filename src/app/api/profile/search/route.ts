@@ -107,10 +107,10 @@ export async function GET(request: Request) {
 
         const errorMessage = error.message || '';
 
-        // A provider credential failure is an availability issue, not a bad username.
-        if (/error validating access token|session has expired|invalid oauth access token/i.test(errorMessage)) {
+        // A provider credential or object permission failure is an availability issue, not a bad username.
+        if (/error validating access token|session has expired|invalid oauth access token|unsupported get request|missing permissions|does not exist/i.test(errorMessage)) {
             return NextResponse.json({
-                error: 'Profile lookup is temporarily unavailable. Please try again later. No search credits were used.',
+                error: 'Profile lookup is temporarily unavailable while provider access is refreshed. Please try again later. No search credits were used.',
                 code: 'PROFILE_PROVIDER_UNAVAILABLE',
             }, { status: 503 });
         }

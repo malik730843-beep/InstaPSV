@@ -13,7 +13,7 @@ export default function ViewerGuide({ includeSectionAnchors = true }: { includeS
                     <tr><th scope="row">Read a bio or inspect returned posts</th><td><Link href="/anonymous-instagram-viewer">Profile viewer</Link></td><td>Search credits apply. A sample of media and available profile counts, not complete follower lists.</td></tr>
                     <tr><th scope="row">Browse returned video items</th><td><Link href="/instagram-reels-downloader">Reels guide</Link></td><td>Videos returned by the source. Downloads require Pro; resolution and catalog completeness vary.</td></tr>
                     <tr><th scope="row">Check story availability</th><td><Link href="/instagram-story-viewer">Story guide</Link></td><td>Pro gate and provider limits apply. Confirm coverage before purchasing for Stories.</td></tr>
-                    <tr><th scope="row">Open a highlight collection</th><td><Link href="/instagram-highlights-viewer">Highlights limitations</Link></td><td>Full collection retrieval is not implemented. Use the creator’s original Instagram profile.</td></tr>
+                    <tr><th scope="row">Plan Highlights categories</th><td><Link href="/instagram-highlights-viewer">Highlights guide</Link></td><td>Educational guide to Highlight curation and brand research; full playback is viewed on Instagram.</td></tr>
                     <tr><th scope="row">Find hashtag ideas</th><td><Link href="/instagram-hashtag-generator">Hashtag picker</Link></td><td>Suggestions from a local category list, not live trend or popularity measurements.</td></tr>
                 </tbody>
             </table></div>

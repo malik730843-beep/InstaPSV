@@ -96,10 +96,10 @@
             "interlink": "Highlights limits"
         },
         "highlightsViewer": {
-            "title": "Highlights: current limitations",
-            "description": "Full highlight collection retrieval is not implemented. Read what the interface can display before considering a paid plan.",
-            "cta": "Read limitations",
-            "interlink": "Story guide"
+            "title": "Hashtag idea picker",
+            "description": "Browse curated hashtag categories, filter by topic, and build a focused tag set for your next post.",
+            "cta": "Open Hashtag Tool",
+            "interlink": "Hashtag strategy guide"
         },
         "postGrid": {
             "title": "Profiles and returned posts",

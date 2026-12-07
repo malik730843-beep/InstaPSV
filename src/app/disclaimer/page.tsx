@@ -1,3 +1,4 @@
+import { applyReviewedPage, reviewedPages } from '@/lib/reviewedContent';
 import { correctServiceFacts } from '@/lib/serviceFacts';
 import { createClient } from '@supabase/supabase-js';
 import styles from '../about/page.module.css';
@@ -20,6 +21,7 @@ async function getPage(slug: string) {
         .eq('status', 'published')
         .single();
 
+    if (reviewedPages[slug]) return applyReviewedPage(data || { slug });
     if (error) return null;
     return data;
 }

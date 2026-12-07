@@ -22,23 +22,23 @@
         "searchButton": "Vis profil",
         "searchHint": "Prøv: @instagram, @cristiano, @therock",
         "stats": {
-            "profiles": "Profiler vist",
-            "stories": "Historier vist",
-            "anonymous": "Anonym"
+            "profiles": "Business & Creator accounts",
+            "stories": "No Instagram login needed",
+            "anonymous": "9 languages supported"
         },
         "anonymityCheck": {
-            "title": "Anonymitetstjek",
+            "title": "How InstaPSV Differs From Logging In Directly",
             "standardLogin": {
-                "title": "Standard login",
-                "percentage": "0% ANONYM",
-                "description": "Synlig i \"Set af\"-lister. Aktivitet spores."
+                "title": "Logging Into Instagram",
+                "percentage": "Your account used",
+                "description": "Your account identity is used for the request. Views may appear in story viewer lists."
             },
             "safeMode": {
-                "title": "InstaPSV Sikker Tilstand",
-                "percentage": "100% ANONYM",
-                "point1": "Skjult fra lister.",
-                "point2": "Ingen sporingpixels.",
-                "point3": "IP maskeret."
+                "title": "Using InstaPSV (No Login)",
+                "percentage": "No Instagram account",
+                "point1": "No Instagram credentials submitted.",
+                "point2": "No Instagram account connected.",
+                "point3": "Requests processed server-side."
             }
         },
         "getStarted": "Kom i gang"
@@ -98,38 +98,61 @@
     },
     "faq": {
         "badge": "Support",
-        "title": "Ofte stillede {questions}",
-        "questions": "Spørgsmål",
-        "subtitle": "Find svar på almindelige spørgsmål om InstaPSV.",
-        "contactCta": "Har du flere spørgsmål?",
-        "contactLink": "Kontakt support",
+        "titleStart": "Frequently Asked",
+        "titleHighlight": "Questions",
+        "titleEnd": "",
+        "subtitle": "Honest answers about what InstaPSV can do, what it cannot do, and how it works.",
+        "contactCta": "Still have questions?",
+        "contactLink": "Contact Support",
         "items": [
             {
-                "question": "Er alle funktioner gratis?",
-                "answer": "Nej. Søgninger bruger kreditter. Stories og downloads kræver Pro i den nuværende brugerflade. Dækningen afhænger af udbyderen."
+                "question": "Which Instagram accounts can I look up?",
+                "answer": "InstaPSV is designed for supported public Business and Creator accounts. Public personal accounts may not resolve through this integration. Private accounts are not supported — the tool cannot bypass Instagram privacy settings."
             },
             {
-                "question": "Er resultaterne komplette og aktuelle?",
-                "answer": "Ikke altid. Svar kan være cachelagret i op til 24 timer. Manglende medier beviser ikke, at kontoen ikke har udgivet indhold."
+                "question": "Is InstaPSV free to use?",
+                "answer": "Free accounts start with 6 search credits, enough for 3 successful profile lookups. A Pro plan ($5/month) removes the credit limit and enables downloads and eligible Story access. Payment is reviewed manually; access is not instant."
             },
             {
-                "question": "Kan jeg åbne komplette highlight-samlinger?",
-                "answer": "Hentning af komplette samlinger er ikke implementeret. Brug den oprindelige Instagram-profil."
+                "question": "Are results always current and complete?",
+                "answer": "No. Profile results can be cached for up to 24 hours, and the provider returns only a selection of media — not necessarily the complete post history. A missing result is not proof that content does not exist."
             },
             {
-                "question": "Betyder intet Instagram-login, at ingen data behandles?",
-                "answer": "Nej. Infrastrukturen behandler forespørgsler. Konto-, kredit- og betalingsfunktioner behandler også oplysninger. Læs privatlivspolitikken."
+                "question": "Can I view full Instagram Highlight collections?",
+                "answer": "Full highlight collection retrieval is not currently implemented. The interface may show a cover image but cannot open and play through the complete set of stories inside a highlight. For full access, visit the creator's original Instagram profile."
+            },
+            {
+                "question": "Will I appear in someone's story viewer list?",
+                "answer": "The search form does not connect to your personal Instagram account. This does not guarantee complete anonymity: requests pass through site infrastructure and media may load from external hosts. Read the privacy policy before use."
+            },
+            {
+                "question": "Can I download Instagram Reels or posts?",
+                "answer": "Downloads are available on the Pro plan. The download saves the media file as supplied by the provider — quality depends on the source. InstaPSV does not remove watermarks or guarantee resolution. Obtain permission from the rights holder before republishing downloaded content."
+            },
+            {
+                "question": "Why does a public account return no results?",
+                "answer": "Several factors can cause an empty result: the account may be a personal profile (not a Business or Creator account), the username may have changed, the provider may not cover that account, or a temporary rate limit may be active. A failed lookup does not mean the account blocked you or was deleted."
+            },
+            {
+                "question": "Does InstaPSV work with private Instagram accounts?",
+                "answer": "No. InstaPSV can only display content from accounts that are publicly visible. It does not circumvent or bypass any privacy settings set by the account owner."
+            },
+            {
+                "question": "Is InstaPSV affiliated with Instagram or Meta?",
+                "answer": "No. InstaPSV is an independent, third-party tool and is not affiliated with, sponsored by, or endorsed by Instagram or Meta Platforms, Inc. Instagram is a registered trademark of Meta Platforms, Inc."
+            },
+            {
+                "question": "What should I include when reporting a failed search?",
+                "answer": "Send the public handle, the page URL, the approximate time, your browser, and the visible error message through the Contact page. Never send your Instagram password, access tokens, or private account content."
             }
-        ],
-        "titleStart": "",
-        "titleHighlight": "Ofte stillede spørgsmål",
-        "titleEnd": ""
+        ]
     },
     "testimonials": {
-        "badge": "Anmeldelser",
-        "title": "Hvad brugere siger om {brand}",
-        "brand": "InstaPSV",
-        "subtitle": "Tusindvis af tilfredse brugere.",
+        "badge": "Use Cases",
+        "titleStart": "Who Uses",
+        "titleHighlight": "InstaPSV",
+        "titleEnd": "",
+        "subtitle": "Common tasks researchers, marketers, and creators use InstaPSV for.",
         "items": []
     },
     "cta": {
@@ -259,44 +282,44 @@
         "scrollToExplore": "Rul for at udforske"
     },
     "security": {
-        "badge": "Privatliv og gennemsigtighed",
-        "title": "Sådan behandler InstaPSV din forespørgsel",
-        "subtitle": "Privatliv og gennemsigtighed. Sådan behandler InstaPSV din forespørgsel.",
+        "badge": "Privacy & transparency",
+        "title": "How InstaPSV handles your request",
+        "subtitle": "Understand what the service processes and what using it without Instagram login means.",
         "tracks": {
-            "title": "Oplysninger, der bruges",
+            "title": "Information used by the service",
             "items": [
                 {
-                    "title": "Offentligt brugernavn",
-                    "text": "Søgningen sender det indtastede brugernavn til vores server."
+                    "title": "The public handle you enter",
+                    "text": "Your search sends the account handle to our server to look up supported public profile data."
                 },
                 {
-                    "title": "Forespørgselsdata",
-                    "text": "IP-adresser bruges til hastighedsbegrænsning. Infrastrukturen kan logge forespørgsler og fejl."
+                    "title": "Request information",
+                    "text": "Infrastructure processes connection information. IP addresses are used for rate limiting; requests and errors may be logged."
                 },
                 {
-                    "title": "Kontofunktioner",
-                    "text": "Login, kreditter og betalinger behandler konto- og transaktionsoplysninger."
+                    "title": "Site account features",
+                    "text": "Signing in, using credits or submitting a payment involves site account and transaction information."
                 }
             ]
         },
         "protects": {
-            "title": "Tydelige adgangsgrænser",
+            "title": "Clear access boundaries",
             "items": [
                 {
-                    "title": "Ingen Instagram-loginoplysninger",
-                    "text": "Formularen beder ikke om din Instagram-adgangskode eller forbindelse til din personlige konto."
+                    "title": "No Instagram credentials",
+                    "text": "The search form does not ask for your Instagram password or connect your personal Instagram account."
                 },
                 {
-                    "title": "Understøttede offentlige konti",
-                    "text": "Integrationen understøtter visse offentlige Business- og Creator-konti, ikke private konti."
+                    "title": "Public supported accounts",
+                    "text": "The integration is designed for supported public Business and Creator accounts. It cannot open private accounts."
                 },
                 {
-                    "title": "Data og cache",
-                    "text": "Resultater kan gemmes i cache i 24 timer. Eksterne medieværter kan modtage forespørgsler."
+                    "title": "Source and cache limits",
+                    "text": "Results can be cached for up to 24 hours. External media hosts may process requests; no-login access is not a zero-log guarantee."
                 }
             ]
         },
-        "cta": "Søg efter en profil"
+        "cta": "Look up a supported profile"
     },
     "useCases": {
         "badge": "Praktisk brug",
@@ -322,19 +345,19 @@
         ]
     },
     "comparison": {
-        "title": "Sammenlign funktioner og grænser",
+        "title": "Compare features and access limits",
         "headers": {
-            "feature": "Funktioner",
-            "app": "Understøttede konti",
-            "others": "Adgang",
-            "instapsv": "Tilgængelighed"
+            "feature": "Feature",
+            "app": "Account scope",
+            "others": "Access",
+            "instapsv": "Availability"
         },
         "rows": [
             {
-                "feature": "Profiler og returnerede opslag",
-                "app": "Understøttede offentlige konti",
-                "others": "Søgekreditter",
-                "instapsv": "Resultater kan gemmes i cache i 24 timer. Eksterne medieværter kan modtage forespørgsler.",
+                "feature": "Profile and posts",
+                "app": "Supported public Business / Creator",
+                "others": "Search credits",
+                "instapsv": "Returned selection; up to 24-hour cache",
                 "status": [
                     "neutral",
                     "neutral",
@@ -342,10 +365,10 @@
                 ]
             },
             {
-                "feature": "Videoer og downloads",
-                "app": "Understøttede offentlige konti",
-                "others": "Søgekreditter / Pro",
-                "instapsv": "Kvalitet og dækning varierer",
+                "feature": "Video items",
+                "app": "Supported public Business / Creator",
+                "others": "Credits to view; Pro to download",
+                "instapsv": "Source quality and coverage vary",
                 "status": [
                     "neutral",
                     "neutral",
@@ -353,10 +376,10 @@
                 ]
             },
             {
-                "feature": "Tilgængelige Stories",
-                "app": "Understøttede offentlige konti",
-                "others": "Visning med Pro",
-                "instapsv": "Kun når udbyderen returnerer data",
+                "feature": "Stories",
+                "app": "Supported public accounts",
+                "others": "Pro viewing",
+                "instapsv": "Only when returned by the provider",
                 "status": [
                     "neutral",
                     "neutral",
@@ -364,10 +387,10 @@
                 ]
             },
             {
-                "feature": "Highlights: aktuelle grænser",
-                "app": "Ikke tilgængelig",
-                "others": "Ikke tilgængelig",
-                "instapsv": "Komplette samlinger ikke implementeret",
+                "feature": "Full highlight collections",
+                "app": "Not supported",
+                "others": "Not available",
+                "instapsv": "Collection retrieval not implemented",
                 "status": [
                     "neutral",
                     "neutral",
