@@ -64,9 +64,9 @@ export async function GET(request: Request) {
         console.error("API Route Error:", error.message);
         const errorMessage = error.message || '';
 
-        if (/error validating access token|session has expired|invalid oauth access token/i.test(errorMessage)) {
+        if (/error validating access token|session has expired|invalid oauth access token|unsupported get request|missing permissions|does not exist/i.test(errorMessage)) {
             return NextResponse.json({
-                error: 'Profile lookup is temporarily unavailable. Please try again later. No search credits were used.',
+                error: 'Profile lookup is temporarily unavailable while provider access is refreshed. Please try again later. No search credits were used.',
                 code: 'PROFILE_PROVIDER_UNAVAILABLE',
             }, { status: 503 });
         }

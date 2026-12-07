@@ -5,8 +5,13 @@
  * Official Docs: https://developers.facebook.com/docs/instagram-api/guides/business-discovery
  */
 
-const ACCESS_TOKEN = process.env.INSTAGRAM_ACCESS_TOKEN;
 const BASE_URL = 'https://graph.facebook.com/v21.0';
+
+function getAccessToken(): string {
+    const token = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
+    if (!token) throw new Error('INSTAGRAM_ACCESS_TOKEN is not configured');
+    return token;
+}
 
 export interface IGProfile {
     id?: string;
@@ -69,7 +74,7 @@ export function parseUsername(input: string): string {
  * Step 1: Get the Facebook Pages linked to the User
  */
 async function getPages() {
-    const res = await fetch(`${BASE_URL}/me/accounts?access_token=${ACCESS_TOKEN}`);
+    const res = await fetch(`${BASE_URL}/me/accounts?access_token=${getAccessToken()}`);
     const data = await res.json();
     if (data.error) throw new Error(data.error.message);
     return data.data; // List of pages
@@ -79,7 +84,7 @@ async function getPages() {
  * Step 2: Get the Instagram Business Account ID from a Page ID
  */
 async function getIGBusinessAccount(pageId: string) {
-    const res = await fetch(`${BASE_URL}/${pageId}?fields=instagram_business_account&access_token=${ACCESS_TOKEN}`);
+    const res = await fetch(`${BASE_URL}/${pageId}?fields=instagram_business_account&access_token=${getAccessToken()}`);
     const data = await res.json();
     if (data.error) return null;
     return data.instagram_business_account?.id;
@@ -108,61 +113,74 @@ export async function getMyIGBusinessId() {
     }
 }
 
-/**
- * Business Discovery: Fetch details of ANOTHER public Business/Creator account
- * @param myIgId Your own Business Account ID
- * @param targetUsername The username you want to "scrape"
- */
-export async function discoverProfile(myIgId: string, targetUsername: string): Promise<IGProfile | null> {
-    const fields = `business_discovery.username(${targetUsername}){username,name,biography,profile_picture_url,followers_count,follows_count,media_count,media.limit(60){id,caption,media_url,media_type,timestamp,permalink,thumbnail_url,like_count,comments_count},stories{id,caption,media_url,media_type,timestamp,permalink,thumbnail_url}}`;
+async function fetchDiscovery(myIgId: string, targetUsername: string, includeStories: boolean) {
+    const storyField = includeStories
+        ? `,stories{id,caption,media_url,media_type,timestamp,permalink,thumbnail_url}`
+        : '';
+    const fields = `business_discovery.username(${targetUsername}){username,name,biography,profile_picture_url,followers_count,follows_count,media_count,media.limit(60){id,caption,media_url,media_type,timestamp,permalink,thumbnail_url,like_count,comments_count}${storyField}}`;
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000); // 8s Timeout
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
-        const res = await fetch(`${BASE_URL}/${myIgId}?fields=${fields}&access_token=${ACCESS_TOKEN}`, {
+        const res = await fetch(`${BASE_URL}/${myIgId}?fields=${fields}&access_token=${getAccessToken()}`, {
             signal: controller.signal
         });
-        clearTimeout(timeoutId);
-
         const data = await res.json();
-
-        if (data.error) {
-            console.error("Business Discovery Error:", data.error.message);
-            throw new Error(data.error.message);
-        }
-
-        const rawProfile = data.business_discovery;
-        console.log("Raw Profile Keys:", Object.keys(rawProfile));
-        if (rawProfile.stories) {
-            console.log("Stories found in raw profile:", rawProfile.stories.data?.length);
-        } else {
-            console.log("No stories field in raw profile");
-        }
-
-        // Strict Normalization
-        const normalizedProfile: IGProfile = {
-            username: rawProfile.username,
-            name: rawProfile.name,
-            biography: rawProfile.biography,
-            profile_picture_url: rawProfile.profile_picture_url,
-            followers_count: rawProfile.followers_count,
-            follows_count: rawProfile.follows_count,
-            media_count: rawProfile.media_count,
-            media: rawProfile.media,
-            stories: rawProfile.stories,
-            highlights: rawProfile.highlights,
-        };
-
-        return normalizedProfile;
+        return data;
     } catch (error: any) {
         if (error.name === 'AbortError') {
-            console.error("Fetch Timeout: Meta API took longer than 5s");
             throw new Error("Meta API request timed out");
         }
-        console.error("Fetch Error:", error);
         throw error;
     } finally {
         clearTimeout(timeoutId);
     }
+}
+
+/**
+ * Business Discovery: Fetch details of ANOTHER public Business/Creator account
+ * @param myIgId Your own Business Account ID
+ * @param targetUsername The username you want to look up
+ */
+export async function discoverProfile(myIgId: string, targetUsername: string): Promise<IGProfile | null> {
+    let activeIgId = myIgId;
+    let data = await fetchDiscovery(activeIgId, targetUsername, true);
+
+    // If the configured IG Business Account ID does not match the current token,
+    // auto-discover the linked IG Business Account ID from /me/accounts and retry.
+    if (data.error && /unsupported get request|does not exist|missing permissions/i.test(data.error.message || '')) {
+        const discoveredIgId = await getMyIGBusinessId();
+        if (discoveredIgId && discoveredIgId !== activeIgId) {
+            activeIgId = discoveredIgId;
+            data = await fetchDiscovery(activeIgId, targetUsername, true);
+        }
+    }
+
+    // If Meta rejects the `stories` field on business_discovery, retry without `stories`
+    // so profile bio, counts, posts, and reels still load cleanly.
+    if (data.error && /nonexisting field \(stories\)|stories/i.test(data.error.message || '')) {
+        data = await fetchDiscovery(activeIgId, targetUsername, false);
+    }
+
+    if (data.error) {
+        console.error("Business Discovery Error:", data.error.message);
+        throw new Error(data.error.message);
+    }
+
+    const rawProfile = data.business_discovery;
+    if (!rawProfile) return null;
+
+    return {
+        username: rawProfile.username,
+        name: rawProfile.name,
+        biography: rawProfile.biography,
+        profile_picture_url: rawProfile.profile_picture_url,
+        followers_count: rawProfile.followers_count,
+        follows_count: rawProfile.follows_count,
+        media_count: rawProfile.media_count,
+        media: rawProfile.media,
+        stories: rawProfile.stories,
+        highlights: rawProfile.highlights,
+    };
 }
